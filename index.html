@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteora | Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- For Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header & Search -->
+        <header>
+            <h1><i class="fas-cloud-sun"></i> Meteora</h1>
+            <div class="search-box">
+                <form id="search-form">
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                    <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+                </form>
+                <button id="geolocation-btn" aria-label="Use my location"><i class="fas fa-location-arrow"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Current Weather Section -->
+            <section id="current-weather" class="card hidden">
+                <div class="city-info">
+                    <h2 id="city-name">--</h2>
+                    <p id="current-date">--</p>
+                </div>
+                <div class="weather-primary">
+                    <img id="weather-icon" src="" alt="Weather Icon">
+                    <div id="temperature">--</div>
+                    <div id="weather-description">--</div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail">
+                        <i class="fas fa-temperature-high"></i>
+                        <div>
+                            <span>Feels Like</span>
+                            <span id="feels-like">--</span>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-tint"></i>
+                        <div>
+                            <span>Humidity</span>
+                            <span id="humidity">--</span>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-wind"></i>
+                        <div>
+                            <span>Wind</span>
+                            <span id="wind-speed">--</span>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-compress-alt"></i>
+                        <div>
+                            <span>Pressure</span>
+                            <span id="pressure">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="unit-toggle">
+                    <button id="unit-celsius" class="active">°C</button>
+                    <span>|</span>
+                    <button id="unit-fahrenheit">°F</button>
+                </div>
+            </section>
+
+            <!-- Forecast Section -->
+            <section id="forecast" class="card hidden">
+                <h3>5-Day Forecast</h3>
+                <div id="forecast-list"></div>
+            </section>
+
+            <!-- Loading & Error States -->
+            <div id="loading" class="card loading-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="error-message" class="card error-state hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>City not found. Please try again.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
